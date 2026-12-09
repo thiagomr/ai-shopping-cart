@@ -6,6 +6,13 @@ recommendations. PostgreSQL is the source of truth for products, stock, cart
 quantities, and totals; the model can propose, but it cannot bypass backend
 rules.
 
+## Portfolio project
+
+This is a portfolio project created to demonstrate the design and
+implementation of an AI-powered shopping experience. It was entirely
+developed using [spec-sous](https://github.com/thiagomr/spec-sous), my
+specification-driven development (SDD) framework.
+
 ## Documentation
 
 - [Project overview](docs/project-overview.md): product purpose, user flow,
