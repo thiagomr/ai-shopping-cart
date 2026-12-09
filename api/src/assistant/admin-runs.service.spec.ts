@@ -26,4 +26,22 @@ describe('AdminRunsService', () => {
     const service = new AdminRunsService({} as never);
     await expect(service.list({ from: '2026-12-10T00:00:00Z', to: '2026-12-09T00:00:00Z' })).rejects.toThrow(BadRequestException);
   });
+
+  it('includes the full day when the end date is date-only', async () => {
+    const runs = {
+      findAndCount: jest.fn().mockResolvedValue([[], 0]),
+      createQueryBuilder: jest.fn(() => ({
+        select: jest.fn().mockReturnThis(),
+        addSelect: jest.fn().mockReturnThis(),
+        where: jest.fn().mockReturnThis(),
+        getRawOne: jest.fn().mockResolvedValue({}),
+      })),
+    };
+
+    await new AdminRunsService(runs as never).list({ from: '2026-12-03', to: '2026-12-09' });
+
+    const range = runs.findAndCount.mock.calls[0][0].where.createdAt;
+    expect(range.value[0]).toEqual(new Date('2026-12-03T00:00:00.000Z'));
+    expect(range.value[1]).toEqual(new Date('2026-12-09T23:59:59.999Z'));
+  });
 });

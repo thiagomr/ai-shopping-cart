@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { api, type AssistantResponse, type Cart, type Recommendation } from '../../api'
 
-export function useAssistant(cartId: string | null, mutateCart: (action: () => Promise<Cart>) => Promise<boolean>) {
+export function useAssistant(cartId: string | null, mutateCart: (action: () => Promise<Cart>) => Promise<boolean>, markAiAdded: (productId: string) => void) {
   const [responses, setResponses] = useState<AssistantResponse[]>([])
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
@@ -44,17 +44,20 @@ export function useAssistant(cartId: string | null, mutateCart: (action: () => P
     const failures: string[] = []
     for (const recommendation of recommendations) {
       try {
-        if (!await mutateCart(() => api.addItem(cartId, recommendation.productId, recommendation.quantity))) failures.push(recommendation.name)
+        if (await mutateCart(() => api.addItem(cartId, recommendation.productId, recommendation.quantity))) markAiAdded(recommendation.productId)
+        else failures.push(recommendation.name)
       } catch {
         failures.push(recommendation.name)
       }
     }
     if (failures.length) setError(`Could not add: ${failures.join(', ')}. Other recommendations were added.`)
     else setSelected((previous) => ({ ...previous, [response.requestId]: [] }))
-  }, [cartId, mutateCart, selected])
+  }, [cartId, markAiAdded, mutateCart, selected])
 
   const addRecommendation = (recommendation: Recommendation) => {
-    if (cartId) void mutateCart(() => api.addItem(cartId, recommendation.productId, recommendation.quantity))
+    if (cartId) void mutateCart(() => api.addItem(cartId, recommendation.productId, recommendation.quantity)).then((success) => {
+      if (success) markAiAdded(recommendation.productId)
+    })
   }
   return { responses, message, setMessage, loading, error, setError, selected, send, toggle, selectAll, unselectAll, addSelected, addRecommendation }
 }

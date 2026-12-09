@@ -4,6 +4,7 @@ import { Between, Repository } from 'typeorm';
 import { AssistantRun } from './assistant.entity';
 
 type DateRange = { from: Date; to: Date };
+const dateOnlyPattern = /^\d{4}-\d{2}-\d{2}$/;
 
 @Injectable()
 export class AdminRunsService {
@@ -45,6 +46,7 @@ export class AdminRunsService {
     const now = new Date();
     const start = from ? new Date(from) : new Date(now.getTime() - 24 * 60 * 60 * 1000);
     const end = to ? new Date(to) : now;
+    if (to && dateOnlyPattern.test(to)) end.setUTCHours(23, 59, 59, 999);
     if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || start >= end) {
       throw new BadRequestException('The from date must be earlier than the to date');
     }

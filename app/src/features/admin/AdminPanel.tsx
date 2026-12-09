@@ -4,8 +4,9 @@ import { api, type AdminRunsResponse } from '../../api'
 const pageSize = 10
 const formatDate = (value: string) => new Date(value).toLocaleString()
 const initialDates = () => {
-  const to = new Date()
-  const from = new Date(to.getTime() - 7 * 24 * 60 * 60 * 1000)
+  const today = new Date()
+  const to = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()))
+  const from = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate() - 6))
   return { from: from.toISOString().slice(0, 10), to: to.toISOString().slice(0, 10) }
 }
 

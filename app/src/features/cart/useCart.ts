@@ -6,6 +6,7 @@ export function useCart() {
   const [cart, setCart] = useState<Cart | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [aiAddedProductIds, setAiAddedProductIds] = useState<Set<string>>(() => new Set())
   const initialized = useRef(false)
 
   const create = useCallback(async () => {
@@ -64,6 +65,17 @@ export function useCart() {
     else void create()
   }, [cartId, create, load])
 
+  const markAiAdded = useCallback((productId: string) => {
+    setAiAddedProductIds((previous) => new Set(previous).add(productId))
+  }, [])
+  const clearAiAdded = useCallback((productId: string) => {
+    setAiAddedProductIds((previous) => {
+      const next = new Set(previous)
+      next.delete(productId)
+      return next
+    })
+  }, [])
+
   const itemCount = useMemo(() => cart?.items.reduce((sum, item) => sum + item.quantity, 0) ?? 0, [cart])
-  return { cart, cartId, loading, error, itemCount, mutate, retry }
+  return { cart, cartId, loading, error, itemCount, mutate, retry, aiAddedProductIds, markAiAdded, clearAiAdded }
 }

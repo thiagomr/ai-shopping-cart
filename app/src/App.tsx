@@ -19,7 +19,7 @@ function App() {
   const [filters, setFilters] = useState<CatalogFilters>({ query: '', category: '', diet: '', maxPrice: '', inStockOnly: true })
   const [busyProductId, setBusyProductId] = useState<string | null>(null)
   const cartState = useCart()
-  const assistant = useAssistant(cartState.cartId, cartState.mutate)
+  const assistant = useAssistant(cartState.cartId, cartState.mutate, cartState.markAiAdded)
   const navigate = useCallback((event: React.MouseEvent<HTMLAnchorElement>, destination: string) => {
     event.preventDefault()
     window.history.pushState({}, '', destination)
@@ -35,6 +35,13 @@ function App() {
   const isCatalog = path === '/' || path === '/shop'
   const isCart = path === '/cart'
 
+  const removeFromCart = (productId: string) => {
+    if (!cartState.cartId) return
+    void cartState.mutate(() => api.removeItem(cartState.cartId!, productId)).then((success) => {
+      if (success) cartState.clearAiAdded(productId)
+    })
+  }
+
   return <main>
     <header className="topbar">
       <a className="brand" href="/shop" onClick={(event) => navigate(event, '/shop')}><span className="brand-mark" aria-hidden="true">F</span><span>Fresh<em>Cart</em></span></a>
@@ -42,8 +49,8 @@ function App() {
       <label className="header-search"><span aria-hidden="true">⌕</span><span className="sr-only">Search groceries</span><input type="search" placeholder="Search the market" value={filters.query} onChange={(event) => { updateFilters({ ...filters, query: event.target.value }); if (!isCatalog) { window.history.pushState({}, '', '/shop'); setPath('/shop') } }} /></label>
       <a className="cart-link" href="/cart" onClick={(event) => navigate(event, '/cart')}>Cart <span className="count">{cartState.itemCount}</span></a>
     </header>
-    {isCatalog && <><section className="hero"><div><p className="eyebrow">Good morning, shopper</p><h1>Good food, already considered.</h1><p>Everyday groceries from a market that feels close to home.</p></div><div className="market-note"><span className="note-dot" /> Market open <span>/</span> {cartState.itemCount} in your cart</div></section><div className="layout"><CatalogSection filters={filters} cart={cartState.cart} onFiltersChange={updateFilters} onAdd={add} onDecrease={(productId, quantity) => mutateProduct(productId, () => api.updateItem(cartState.cartId!, productId, quantity))} onRemove={(productId) => mutateProduct(productId, () => api.removeItem(cartState.cartId!, productId))} onIncrease={(productId, quantity) => mutateProduct(productId, () => api.updateItem(cartState.cartId!, productId, quantity))} busyProductId={busyProductId} disabled={cartState.loading && !cartState.cart} /></div></>}
-    {isCart && <section className="page-layout"><div className="page-heading"><p className="eyebrow">Your selections</p><h1>Take a closer look.</h1><p>Review your groceries and make any last changes before you head back to the market.</p></div><CartPanel cart={cartState.cart} error={cartState.error} loading={cartState.loading} itemCount={cartState.itemCount} onRetry={cartState.retry} onDecrease={(productId, quantity) => { if (cartState.cartId) void cartState.mutate(() => api.updateItem(cartState.cartId!, productId, quantity)) }} onIncrease={(productId, quantity) => { if (cartState.cartId) void cartState.mutate(() => api.updateItem(cartState.cartId!, productId, quantity)) }} onRemove={(productId) => { if (cartState.cartId) void cartState.mutate(() => api.removeItem(cartState.cartId!, productId)) }} /></section>}
+    {isCatalog && <><section className="hero"><div><p className="eyebrow">Good morning, shopper</p><h1>Good food, already considered.</h1><p>Everyday groceries from a market that feels close to home.</p></div><div className="market-note"><span className="note-dot" /> Market open <span>/</span> {cartState.itemCount} in your cart</div></section><div className="layout"><CatalogSection filters={filters} cart={cartState.cart} onFiltersChange={updateFilters} onAdd={add} onDecrease={(productId, quantity) => mutateProduct(productId, () => api.updateItem(cartState.cartId!, productId, quantity))} onRemove={removeFromCart} onIncrease={(productId, quantity) => mutateProduct(productId, () => api.updateItem(cartState.cartId!, productId, quantity))} busyProductId={busyProductId} disabled={cartState.loading && !cartState.cart} /></div></>}
+    {isCart && <section className="page-layout"><div className="page-heading"><p className="eyebrow">Your selections</p><h1>Take a closer look.</h1><p>Review your groceries and make any last changes before you head back to the market.</p></div><CartPanel cart={cartState.cart} error={cartState.error} loading={cartState.loading} itemCount={cartState.itemCount} aiAddedProductIds={cartState.aiAddedProductIds} onRetry={cartState.retry} onDecrease={(productId, quantity) => { if (cartState.cartId) void cartState.mutate(() => api.updateItem(cartState.cartId!, productId, quantity)) }} onIncrease={(productId, quantity) => { if (cartState.cartId) void cartState.mutate(() => api.updateItem(cartState.cartId!, productId, quantity)) }} onRemove={removeFromCart} /></section>}
     {path === '/assistant' && <section className="page-layout assistant-page"><div className="page-heading"><p className="eyebrow">A little help from FreshCart</p><h1>What are you cooking?</h1><p>Ask for ingredients, compare options, or build a meal from the market.</p></div><AssistantPanel {...assistant} busy={cartState.loading} /></section>}
     {path === '/admin' && <AdminPanel />}
   </main>
