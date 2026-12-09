@@ -1,6 +1,8 @@
 
 
-https://github.com/user-attachments/assets/acdd0c28-a498-4377-b200-40ec1fbaecd4
+https://github.com/user-attachments/assets/a9ef416f-7757-4542-acb4-2c61e0f198ed
+
+
 
 # AI-powered shopping cart
 
