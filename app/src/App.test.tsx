@@ -7,6 +7,7 @@ const cart = { id: 'cart-1', status: 'active', items: [], total: 0 }
 
 describe('catalog and cart flow', () => {
   beforeEach(() => {
+    window.history.replaceState({}, '', '/shop')
     localStorage.clear()
     vi.restoreAllMocks()
     vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) => {
@@ -14,6 +15,7 @@ describe('catalog and cart flow', () => {
       if (url === '/assistant/chat') return Promise.resolve(new Response(JSON.stringify({ message: 'Here are some beans.', recommendations: [{ productId: 'p1', name: product.name, price: product.price, quantity: 1, reason: 'A pantry staple.' }], totals: { proposed: product.price, cart: 0, budget: 5, withinBudget: true }, requestId: 'request-1' }), { status: 200 }))
       if (init?.method === 'POST' && url === '/carts') return Promise.resolve(new Response(JSON.stringify(cart), { status: 200 }))
       if (url === '/carts/cart-1') return Promise.resolve(new Response(JSON.stringify(cart), { status: 200 }))
+      if (init?.method === 'DELETE') return Promise.resolve(new Response(JSON.stringify(cart), { status: 200 }))
       return Promise.resolve(new Response(JSON.stringify({ ...cart, items: [{ id: 'i1', product, quantity: 1 }], total: 2.5 }), { status: 200 }))
     }))
   })
@@ -23,19 +25,30 @@ describe('catalog and cart flow', () => {
     expect(await screen.findByText('Black beans')).toBeInTheDocument()
     expect(localStorage.getItem('grocery-cart-id')).toBe('cart-1')
 
-    fireEvent.click(screen.getByRole('button', { name: '+ Add' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add Black beans to cart' }))
+    await waitFor(() => expect(screen.getByRole('link', { name: /Cart 1/ })).toBeInTheDocument())
+    fireEvent.click(await screen.findByRole('link', { name: /Cart 1/ }))
     await waitFor(() => expect(screen.getByText('1 items')).toBeInTheDocument())
-    expect(screen.getAllByText('Black beans')).toHaveLength(2)
+    expect(screen.getAllByText('Black beans')).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Decrease Black beans' }))
+    expect(await screen.findByText('Your cart is waiting for something delicious.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('link', { name: 'Shop' }))
+    expect(await screen.findByRole('button', { name: 'Add Black beans to cart' })).toBeInTheDocument()
   })
 
   it('renders assistant recommendations and supports add-all', async () => {
+    window.history.replaceState({}, '', '/assistant')
     render(<App />)
     const input = await screen.findByRole('textbox', { name: 'Ask the grocery assistant' })
     fireEvent.change(input, { target: { value: 'beans for dinner' } })
     fireEvent.click(screen.getByRole('button', { name: 'Ask' }))
     expect(await screen.findByText('Here are some beans.')).toBeInTheDocument()
     expect(screen.getByText(/Proposed .*2[.,]50 .*5[.,]00 budget/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Unselect all' }))
+    expect(screen.getByRole('button', { name: 'Add all valid recommendations' })).toBeDisabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Select all' }))
     fireEvent.click(screen.getByRole('button', { name: 'Add all valid recommendations' }))
+    fireEvent.click(await screen.findByRole('link', { name: /Cart 1/ }))
     await waitFor(() => expect(screen.getByText('1 items')).toBeInTheDocument())
   })
 })

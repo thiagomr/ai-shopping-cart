@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Static responsive screen mockups for Jupiter Market, an AI-powered grocery shopping cart portfolio project."
+    />
+    <title>Jupiter Market - Screen Mockups</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="mockups.css" />
+  </head>
+  <body>
+    <header class="gallery-header">
+      <div class="gallery-title">
+        <p class="eyebrow">Design review / Phase 0</p>
+        <h1>Jupiter Market</h1>
+        <p>
+          Responsive static screen mockups. Controls are illustrative and do not
+          perform shopping actions.
+        </p>
+      </div>
+      <nav class="screen-index" aria-label="Mockup screens">
+        <a href="#catalog">Catalog</a>
+        <a href="#product">Product</a>
+        <a href="#cart">Cart</a>
+        <a href="#review">Order review</a>
+        <a href="#confirmation">Confirmation</a>
+        <a href="#assistant">Assistant</a>
+      </nav>
+    </header>
+
+    <main class="gallery">
+      <section class="mockup" id="catalog" aria-labelledby="catalog-label">
+        <div class="mockup-heading">
+          <p class="eyebrow">01 / Browse</p>
+          <h2 id="catalog-label">A considered grocery shop</h2>
+          <p>
+            Search, category navigation, filters, availability, and
+            product-first discovery.
+          </p>
+        </div>
+        <div class="store-window">
+          <header class="store-header">
+            <a class="wordmark" href="#catalog"
+              ><span class="brand-mark" aria-hidden="true">J</span
+              ><span>Jupiter <em>Market</em></span></a
+            >
+            <nav class="store-nav" aria-label="Store navigation">
+              <a class="active" href="#catalog">Shop</a
+              ><a href="#assistant">Ask Jupiter</a
+              ><a href="#catalog">Our market</a>
+            </nav>
+            <label class="header-search"
+              ><span class="sr-only">Search groceries</span
+              ><span aria-hidden="true">⌕</span
+              ><input type="search" placeholder="Search the market"
+            /></label>
+            <a class="cart-link" href="#cart"
+              >Cart <span class="count">2</span></a
+            >
+          </header>
+          <div class="store-content">
+            <div class="welcome-row">
+              <div>
+                <p class="eyebrow">Good morning, shopper</p>
+                <h3>Good food, already considered.</h3>
+                <p>
+                  Everyday groceries from a market that feels close to home.
+                </p>
+              </div>
+              <div class="market-note">
+                <span class="note-dot"></span> Market open
+                <span class="note-divider">/</span> 128 items
+              </div>
+            </div>
+            <div class="category-nav" aria-label="Product categories">
+              <a class="selected" href="#catalog">All groceries</a
+              ><a href="#catalog">Produce</a><a href="#catalog">Bakery</a
+              ><a href="#catalog">Pantry</a><a href="#catalog">Dairy & eggs</a
+              ><a href="#catalog">Snacks</a>
+            </div>
+            <div class="catalog-layout">
+              <aside class="filters">
+                <div class="filter-heading">
+                  <h4>Refine</h4>
+                  <button type="button" class="text-action">Clear all</button>
+                </div>
+                <div class="filter-group">
+                  <h5>Availability</h5>
+                  <label class="check-row"
+                    ><input type="checkbox" checked /> In stock
+                    <span>24</span></label
+                  ><label class="check-row"
+                    ><input type="checkbox" /> Show all products</label
+                  >
+                </div>
+                <div class="filter-group">
+                  <h5>Category</h5>
+                  <label class="check-row"
+                    ><input type="checkbox" checked /> Produce
+                    <span>12</span></label
+                  ><label class="check-row"
+                    ><input type="checkbox" /> Bakery <span>8</span></label
+                  ><label class="check-row"
+                    ><input type="checkbox" /> Pantry <span>18</span></label
+                  >
+                </div>
+                <div class="filter-group">
+                  <h5>Price</h5>
+                  <div class="price-range">
+                    <span>$1</span><span class="range-track"><i></i></span
+                    ><span>$20</span>
+                  </div>
+                  <p class="filter-hint">Under $10 per item</p>
+                </div>
+                <div class="filter-group">
+                  <h5>Tags</h5>
+                  <label class="check-row"
+                    ><input type="checkbox" /> Organic</label
+                  ><label class="check-row"
+                    ><input type="checkbox" /> Local favorite</label
+                  >
+                </div>
+              </aside>
+              <div class="catalog-results">
+                <div class="results-toolbar">
+                  <div>
+                    <p class="eyebrow">A few good things</p>
+                    <h4>Shop the market</h4>
+                    <p class="muted">Showing 24 in-stock groceries</p>
+                  </div>
+                  <label class="sort-control"
+                    >Sort by
+                    <select>
+                      <option>Recommended</option>
+                      <option>Price: low to high</option>
+                    </select></label
+                  >
+                </div>
+                <div class="seasonal-banner">
+                  <img
+                    src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"
+                    alt="Fresh green vegetables and produce at a market"
+                  />
+                  <div class="banner-copy">
+                    <span class="banner-kicker">A little greener</span>
+                    <h5>Good things are growing.</h5>
+                    <p>Fresh picks for the week, gathered in one place.</p>
+                    <a href="#catalog"
+                      >Explore produce <span aria-hidden="true">→</span></a
+                    >
+                  </div>
+                </div>
+                <div class="product-grid">
+                  <article class="product-card">
+                    <div class="product-photo">
+                      <img
+                        src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+                        alt="Red apples"
+                      /><span class="product-tag">Local favorite</span>
+                    </div>
+                    <div class="product-info">
+                      <p class="product-category">Produce</p>
+                      <h5>Orchard apples</h5>
+                      <p class="package">Bag · 4 apples</p>
+                      <div class="product-buy">
+                        <strong>$4.50</strong
+                        ><button
+                          class="add-button"
+                          type="button"
+                          aria-label="Add Orchard apples to cart"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="product-card">
+                    <div class="product-photo">
+                      <img
+                        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+                        alt="Freshly baked crusty bread"
+                      /><span class="availability">In stock</span>
+                    </div>
+                    <div class="product-info">
+                      <p class="product-category">Bakery</p>
+                      <h5>Country sourdough</h5>
+                      <p class="package">Loaf · 600 g</p>
+                      <div class="product-buy">
+                        <strong>$6.00</strong
+                        ><button
+                          class="add-button"
+                          type="button"
+                          aria-label="Add Country sourdough to cart"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="product-card">
+                    <div class="product-photo">
+                      <img
+                        src="https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&amp;fit=crop&amp;w=600&amp;q=85"
+                        alt="Fresh oranges"
+                      /><span class="product-tag">Organic</span>
+                    </div>
+                    <div class="product-info">
+                      <p class="product-category">Produce</p>
+                      <h5>Sweet oranges</h5>
+                      <p class="package">Bag · 6 oranges</p>
+                      <div class="product-buy">
+                        <strong>$5.25</strong
+                        ><button
+                          class="add-button"
+                          type="button"
+                          aria-label="Add Sweet oranges to cart"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="store-footer">
+            <span>Jupiter Market</span
+            ><span>Good groceries. A little more human.</span>
+          </footer>
+        </div>
+      </section>
+
+      <section class="mockup" id="product" aria-labelledby="product-label">
+        <div class="mockup-heading">
+          <p class="eyebrow">02 / Product</p>
+          <h2 id="product-label">Product details with the facts up front</h2>
+          <p>
+            Package size, price, tags, and availability are easy to inspect.
+          </p>
+        </div>
+        <div class="store-window">
+          <header class="store-header">
+            <a class="wordmark" href="#catalog"
+              ><span class="brand-mark" aria-hidden="true">J</span
+              ><span>Jupiter <em>Market</em></span></a
+            >
+            <nav class="store-nav" aria-label="Store navigation">
+              <a class="active" href="#catalog">Shop</a
+              ><a href="#assistant">Ask Jupiter</a
+              ><a href="#catalog">Our market</a>
+            </nav>
+            <label class="header-search"
+              ><span class="sr-only">Search groceries</span
+              ><span aria-hidden="true">⌕</span
+              ><input type="search" placeholder="Search the market" /></label
+            ><a class="cart-link" href="#cart"
+              >Cart <span class="count">2</span></a
+            >
+          </header>
+          <div class="store-content">
+            <p class="breadcrumb">
+              <a href="#catalog">Shop</a> / Produce / Orchard apples
+            </p>
+            <div class="product-detail">
+              <div class="detail-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                  alt="Red apples in soft daylight"
+                /><span class="image-caption"
+                  >Grown with care, ready for the fruit bowl.</span
+                >
+              </div>
+              <div class="detail-copy">
+                <p class="product-category">
+                  Produce <span class="detail-separator">/</span> Local favorite
+                </p>
+                <h3>Orchard apples</h3>
+                <p class="detail-package">Bag · 4 apples</p>
+                <div class="detail-price">
+                  <strong>$4.50</strong><span>per bag</span>
+                </div>
+                <p class="detail-description">
+                  Crisp, sweet-tart apples from a nearby orchard. A good
+                  everyday pick for snacks, lunchboxes, or baking.
+                </p>
+                <div class="detail-stock">
+                  <span class="stock-check" aria-hidden="true">✓</span> In stock
+                </div>
+                <div class="detail-quantity">
+                  <span>Quantity</span>
+                  <div class="quantity-control">
+                    <button type="button" aria-label="Decrease quantity">
+                      −</button
+                    ><span>1</span
+                    ><button type="button" aria-label="Increase quantity">
+                      +
+                    </button>
+                  </div>
+                </div>
+                <button class="primary-button" type="button">
+                  Add to cart <span aria-hidden="true">+</span></button
+                ><button class="secondary-button" type="button">
+                  Ask Jupiter about this product
+                </button>
+                <div class="tag-list">
+                  <span>Local favorite</span><span>Produce</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="store-footer">
+            <span>Jupiter Market</span
+            ><span>Good groceries. A little more human.</span>
+          </footer>
+        </div>
+      </section>
+
+      <section class="mockup" id="cart" aria-labelledby="cart-label">
+        <div class="mockup-heading">
+          <p class="eyebrow">03 / Cart</p>
+          <h2 id="cart-label">A useful, editable cart</h2>
+          <p>
+            Quantity and price stay visible; AI provenance is clearly marked.
+          </p>
+        </div>
+        <div class="store-window">
+          <header class="store-header">
+            <a class="wordmark" href="#catalog"
+              ><span class="brand-mark" aria-hidden="true">J</span
+              ><span>Jupiter <em>Market</em></span></a
+            >
+            <nav class="store-nav" aria-label="Store navigation">
+              <a href="#catalog">Shop</a><a href="#assistant">Ask Jupiter</a
+              ><a href="#catalog">Our market</a>
+            </nav>
+            <label class="header-search"
+              ><span class="sr-only">Search groceries</span
+              ><span aria-hidden="true">⌕</span
+              ><input type="search" placeholder="Search the market" /></label
+            ><a class="cart-link current" href="#cart"
+              >Cart <span class="count">2</span></a
+            >
+          </header>
+          <div class="store-content">
+            <div class="page-title">
+              <p class="eyebrow">Your market bag</p>
+              <h3>Cart <span class="title-count">(2 items)</span></h3>
+              <a class="back-link" href="#catalog">← Continue shopping</a>
+            </div>
+            <div class="cart-layout">
+              <div class="cart-lines">
+                <article class="cart-line">
+                  <img
+                    src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&amp;fit=crop&amp;w=360&amp;q=80"
+                    alt="Red apples"
+                  />
+                  <div class="line-info">
+                    <p class="product-category">Produce</p>
+                    <h4>Orchard apples</h4>
+                    <p class="package">Bag · 4 apples</p>
+                    <button class="remove-link" type="button">Remove</button>
+                  </div>
+                  <div class="line-purchase">
+                    <div class="quantity-control">
+                      <button
+                        type="button"
+                        aria-label="Decrease Orchard apples quantity"
+                      >
+                        −</button
+                      ><span>1</span
+                      ><button
+                        type="button"
+                        aria-label="Increase Orchard apples quantity"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <strong class="line-price">$4.50</strong>
+                  </div>
+                </article>
+                <article class="cart-line">
+                  <img
+                    src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=360&amp;q=80"
+                    alt="Freshly baked bread"
+                  />
+                  <div class="line-info">
+                    <p class="product-category">Bakery</p>
+                    <h4>Country sourdough</h4>
+                    <p class="package">Loaf · 600 g</p>
+                    <button class="remove-link" type="button">Remove</button>
+                    <span class="ai-origin">Suggested by AI Assistant</span>
+                  </div>
+                  <div class="line-purchase">
+                    <div class="quantity-control">
+                      <button
+                        type="button"
+                        aria-label="Decrease Country sourdough quantity"
+                      >
+                        −</button
+                      ><span>1</span
+                      ><button
+                        type="button"
+                        aria-label="Increase Country sourdough quantity"
+                      >
+                        +
+                      </button>
+                    </div>
+                    <strong class="line-price">$6.00</strong>
+                  </div>
+                </article>
+              </div>
+            </div>
+            <a class="primary-button button-link cart-review-action" href="#review">
+              Review order <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <footer class="store-footer">
+            <span>Jupiter Market</span
+            ><span>Good groceries. A little more human.</span>
+          </footer>
+        </div>
+      </section>
+
+      <section class="mockup" id="review" aria-labelledby="review-label">
+        <div class="mockup-heading">
+          <p class="eyebrow">04 / Order review</p>
+          <h2 id="review-label">A calm confirmation step</h2>
+          <p>
+            Review the order without collecting personal details or implying
+            payment.
+          </p>
+        </div>
+        <div class="store-window">
+          <header class="store-header">
+            <a class="wordmark" href="#catalog"
+              ><span class="brand-mark" aria-hidden="true">J</span
+              ><span>Jupiter <em>Market</em></span></a
+            >
+            <nav class="store-nav" aria-label="Store navigation">
+              <a href="#catalog">Shop</a><a href="#assistant">Ask Jupiter</a
+              ><a href="#catalog">Our market</a>
+            </nav>
+            <label class="header-search"
+              ><span class="sr-only">Search groceries</span
+              ><span aria-hidden="true">⌕</span
+              ><input type="search" placeholder="Search the market" /></label
+            ><a class="cart-link current" href="#cart"
+              >Cart <span class="count">2</span></a
+            >
+          </header>
+          <div class="store-content">
+            <div class="page-title">
+              <p class="eyebrow">Almost there</p>
+              <h3>Review your order</h3>
+              <a class="back-link" href="#cart">← Back to cart</a>
+            </div>
+            <div class="review-layout">
+              <section class="review-items">
+                <div class="review-heading">
+                  <h4>Your items</h4>
+                  <a href="#cart">Edit cart</a>
+                </div>
+                <div class="review-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?auto=format&amp;fit=crop&amp;w=240&amp;q=80"
+                    alt="Red apples"
+                  /><span>Orchard apples <small>Bag · Qty 1</small></span
+                  ><strong>$4.50</strong>
+                </div>
+                <div class="review-item">
+                  <img
+                    src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=240&amp;q=80"
+                    alt="Freshly baked bread"
+                  /><span
+                    >Country sourdough <small>Loaf · Qty 1</small
+                    ><em class="ai-origin">Suggested by AI Assistant</em></span
+                  ><strong>$6.00</strong>
+                </div>
+                <div class="demo-notice">
+                  <span class="notice-icon" aria-hidden="true">i</span>
+                  <p>
+                    <strong>Demo order</strong><br />This project does not
+                    collect payment or delivery details. Confirming creates a
+                    sample order reference only.
+                  </p>
+                </div>
+              </section>
+              <aside class="review-summary">
+                <p class="eyebrow">Order total</p>
+                <h4>Summary</h4>
+                <div class="summary-row">
+                  <span>Items (2)</span><span>$10.50</span>
+                </div>
+                <div class="summary-row">
+                  <span>Delivery</span><span>Not included</span>
+                </div>
+                <div class="summary-total">
+                  <span>Total</span><strong>$10.50</strong>
+                </div>
+                <button class="primary-button" type="button">
+                  Confirm demo order <span aria-hidden="true">→</span>
+                </button>
+                <p class="fine-print">No payment will be taken.</p>
+              </aside>
+            </div>
+          </div>
+          <footer class="store-footer">
+            <span>Jupiter Market</span
+            ><span>Good groceries. A little more human.</span>
+          </footer>
+        </div>
+      </section>
+
+      <section
+        class="mockup"
+        id="confirmation"
+        aria-labelledby="confirmation-label"
+      >
+        <div class="mockup-heading">
+          <p class="eyebrow">05 / Confirmation</p>
+          <h2 id="confirmation-label">A clear end to the demo journey</h2>
+          <p>
+            Show a sample order reference and what was confirmed, without
+            suggesting fulfillment.
+          </p>
+        </div>
+        <div class="store-window">
+          <header class="store-header">
+            <a class="wordmark" href="#catalog"
+              ><span class="brand-mark" aria-hidden="true">J</span
+              ><span>Jupiter <em>Market</em></span></a
+            >
+            <nav class="store-nav" aria-label="Store navigation">
+              <a href="#catalog">Shop</a><a href="#assistant">Ask Jupiter</a
+              ><a href="#catalog">Our market</a>
+            </nav>
+            <label class="header-search"
+              ><span class="sr-only">Search groceries</span
+              ><span aria-hidden="true">⌕</span
+              ><input type="search" placeholder="Search the market" /></label
+            ><a class="cart-link" href="#cart"
+              >Cart <span class="count">0</span></a
+            >
+          </header>
+          <div class="store-content confirmation-content">
+            <div class="confirmation-mark" aria-hidden="true">✓</div>
+            <p class="eyebrow">Order confirmed</p>
+            <h3>Thanks for shopping with us.</h3>
+            <p class="confirmation-intro">
+              Your demo order is in the books. Here's a copy for your records.
+            </p>
+            <div class="reference-card">
+              <span>Order reference</span><strong>JM-1048</strong
+              ><span>Confirmed just now</span>
+            </div>
+            <div class="confirmation-list">
+              <div class="review-heading">
+                <h4>Order summary</h4>
+                <strong>$10.50</strong>
+              </div>
+              <div class="confirmation-product">
+                <span>Orchard apples <small>Bag of 4 · Qty 1</small></span
+                ><strong>$4.50</strong>
+              </div>
+              <div class="confirmation-product">
+                <span
+                  >Country sourdough <small>Loaf, 600 g · Qty 1</small
+                  ><em class="ai-origin">Suggested by AI Assistant</em></span
+                ><strong>$6.00</strong>
+              </div>
+            </div>
+            <p class="confirmation-note">
+              This is a portfolio demo. No payment, delivery, or fulfillment was
+              requested.
+            </p>
+            <a class="primary-button button-link" href="#catalog"
+              >Back to the market</a
+            >
+          </div>
+          <footer class="store-footer">
+            <span>Jupiter Market</span
+            ><span>Good groceries. A little more human.</span>
+          </footer>
+        </div>
+      </section>
+
+      <section class="mockup" id="assistant" aria-labelledby="assistant-label">
+        <div class="mockup-heading">
+          <p class="eyebrow">06 / Assistant</p>
+          <h2 id="assistant-label">
+            AI for a wide range of shopping questions
+          </h2>
+          <p>
+            Natural-language input, useful prompt examples, catalog-validated
+            recommendations, and explicit add actions.
+          </p>
+        </div>
+        <div class="store-window">
+          <header class="store-header">
+            <a class="wordmark" href="#catalog"
+              ><span class="brand-mark" aria-hidden="true">J</span
+              ><span>Jupiter <em>Market</em></span></a
+            >
+            <nav class="store-nav" aria-label="Store navigation">
+              <a href="#catalog">Shop</a
+              ><a class="active" href="#assistant">Ask Jupiter</a
+              ><a href="#catalog">Our market</a>
+            </nav>
+            <label class="header-search"
+              ><span class="sr-only">Search groceries</span
+              ><span aria-hidden="true">⌕</span
+              ><input type="search" placeholder="Search the market" /></label
+            ><a class="cart-link" href="#cart"
+              >Cart <span class="count">1</span></a
+            >
+          </header>
+          <div class="assistant-layout">
+            <aside class="assistant-intro">
+              <p class="eyebrow">A little help from Jupiter</p>
+              <h3>What are you shopping for?</h3>
+              <p>
+                Ask about groceries, compare products, or tell us what you're
+                looking for. I'll stick to what's in the market.
+              </p>
+              <div class="prompt-suggestions">
+                <p class="suggestion-label">Try asking</p>
+                <button type="button">Find a snack under $5</button
+                ><button type="button">Compare these breakfast options</button
+                ><button type="button">
+                  Suggest something for a quick lunch
+                </button>
+              </div>
+              <p class="assistant-footnote">
+                Recommendations are checked against the current catalog.
+              </p>
+            </aside>
+            <section class="chat-panel" aria-label="Assistant conversation">
+              <div class="chat-topline">
+                <div>
+                  <strong>Jupiter assistant</strong
+                  ><span>Shopping help, grounded in the catalog</span>
+                </div>
+                <span class="assistant-status"><i></i> Ready</span>
+              </div>
+              <div class="chat-history">
+                <div class="message user-message">
+                  <p>
+                    I'm looking for a simple breakfast. What could go with
+                    sourdough?
+                  </p>
+                  <time>10:42 AM</time>
+                </div>
+                <div class="assistant-message">
+                  <div class="assistant-avatar" aria-hidden="true">J</div>
+                  <div class="assistant-reply">
+                    <p>
+                      Country sourdough is in the catalog. Here are two
+                      available options that pair well for a simple breakfast:
+                    </p>
+                    <article class="recommendation-card">
+                      <img
+                        src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&amp;fit=crop&amp;w=300&amp;q=80"
+                        alt="Plain yogurt in a bowl"
+                      />
+                      <div>
+                        <span class="product-category">Dairy &amp; eggs</span>
+                        <h4>Plain Greek yogurt</h4>
+                        <p>500 g tub · $5.25</p>
+                        <small>Available now</small>
+                      </div>
+                      <button class="small-add" type="button">Add</button>
+                    </article>
+                    <article class="recommendation-card">
+                      <img
+                        src="https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&amp;fit=crop&amp;w=300&amp;q=80"
+                        alt="Fresh oranges"
+                      />
+                      <div>
+                        <span class="product-category">Produce</span>
+                        <h4>Sweet oranges</h4>
+                        <p>Bag of 6 · $5.25</p>
+                        <small>Available now</small>
+                      </div>
+                      <button class="small-add" type="button">Add</button>
+                    </article>
+                    <p class="recommendation-disclaimer">
+                      Suggestions use catalog products and listed details only.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <section class="selection-batch" aria-labelledby="selection-title">
+                <div class="selection-heading">
+                  <div>
+                    <p class="eyebrow">Recommendations from this reply</p>
+                    <h4 id="selection-title">Choose what to add</h4>
+                  </div>
+                  <div class="selection-actions">
+                    <button type="button">Select all</button>
+                    <button type="button">Unselect all</button>
+                  </div>
+                </div>
+                <p class="selection-note">
+                  Selection applies to this assistant response only.
+                </p>
+                <div class="selection-list">
+                  <label class="selection-item">
+                    <input type="checkbox" checked />
+                    <span><strong>Plain Greek yogurt</strong><small>500 g tub · $5.25</small></span>
+                    <span class="selection-stock">Available</span>
+                  </label>
+                  <label class="selection-item">
+                    <input type="checkbox" checked />
+                    <span><strong>Sweet oranges</strong><small>Bag of 6 · $5.25</small></span>
+                    <span class="selection-stock">Available</span>
+                  </label>
+                </div>
+                <button class="primary-button selection-submit" type="button">
+                  Add selected to cart <span>(2)</span>
+                </button>
+              </section>
+              <form class="chat-input">
+                <label class="sr-only" for="assistant-prompt"
+                  >Ask about groceries</label
+                ><input
+                  id="assistant-prompt"
+                  type="text"
+                  placeholder="Ask about groceries..."
+                  disabled
+                /><button type="button" aria-label="Send message" disabled>
+                  Send <span aria-hidden="true">↑</span>
+                </button>
+              </form>
+            </section>
+          </div>
+          <footer class="store-footer">
+            <span>Jupiter Market</span
+            ><span>Good groceries. A little more human.</span>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <footer class="gallery-footer">
+      <span>Jupiter Market / Phase 0 design review</span
+      ><span>Static mockups - responsive preview, no app actions</span>
+    </footer>
+  </body>
+</html>
