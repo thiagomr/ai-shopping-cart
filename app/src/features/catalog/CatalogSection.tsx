@@ -10,6 +10,12 @@ const categoryImage: Record<string, string> = {
   pantry: 'https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=85',
 }
 
+function ProductImage({ product, large = false }: { product: Product; large?: boolean }) {
+  const [failed, setFailed] = useState(false)
+  if (failed) return <span className={`product-image-unavailable${large ? ' large' : ''}`} role="img" aria-label={`${product.name} image unavailable`}>Image unavailable</span>
+  return <img src={product.imageUrl} alt={`${product.name}`} onError={() => setFailed(true)} />
+}
+
 type Props = { filters: CatalogFilters; cart: Cart | null; onFiltersChange: (filters: CatalogFilters) => void; onAdd: (product: Product) => void; onDecrease: (productId: string, quantity: number) => void; onRemove: (productId: string) => void; onIncrease: (productId: string, quantity: number) => void; busyProductId: string | null; disabled: boolean }
 export function CatalogSection({ filters, cart, onFiltersChange, onAdd, onDecrease, onRemove, onIncrease, busyProductId, disabled }: Props) {
   const { products, loading, error, reload } = useCatalog(filters)
@@ -32,9 +38,9 @@ export function CatalogSection({ filters, cart, onFiltersChange, onAdd, onDecrea
       const quantity = cart?.items.find((item) => item.product.id === product.id)?.quantity ?? 0
       const busy = busyProductId === product.id
       return <article className="product-card" key={product.id}>
-      <button className="product-info" onClick={() => setSelected(product)}><span className="product-photo"><img src={categoryImage[product.category] ?? categoryImage.produce} alt="" /><span className="availability">{product.stock ? 'In stock' : 'Unavailable'}</span></span><span className="product-copy"><small className="product-category">{product.category}</small><strong>{product.name}</strong><small>{product.unit} · {product.stock} available</small></span></button>
+      <button className="product-info" onClick={() => setSelected(product)}><span className="product-photo"><ProductImage product={product} /><span className="availability">{product.stock ? 'In stock' : 'Unavailable'}</span></span><span className="product-copy"><small className="product-category">{product.category}</small><strong>{product.name}</strong><small>{product.unit} · {product.stock} available</small></span></button>
       <div className="product-footer"><strong>{money(product.price, product.currency)}</strong>{quantity > 0 ? <div className="quantity-control" aria-label={`${product.name} quantity`}><button aria-label={`Decrease ${product.name}`} disabled={disabled || busy} onClick={() => quantity === 1 ? onRemove(product.id) : onDecrease(product.id, quantity - 1)}>−</button><span>{quantity}</span><button aria-label={`Increase ${product.name}`} disabled={disabled || busy || quantity >= product.stock} onClick={() => onIncrease(product.id, quantity + 1)}>+</button></div> : <button className="add-button" aria-label={`Add ${product.name} to cart`} disabled={!product.stock || disabled || busy} onClick={() => onAdd(product)}>{product.stock ? '+' : 'Unavailable'}</button>}</div>
     </article>})}</div>
-    {selected && <div className="modal-backdrop" role="presentation" onClick={() => setSelected(null)}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="product-title" onClick={(event) => event.stopPropagation()}><button className="close" aria-label="Close product details" onClick={() => setSelected(null)}>×</button><span className="product-icon large" aria-hidden="true">🥬</span><h2 id="product-title">{selected.name}</h2><p>{selected.description}</p><p><strong>{money(selected.price, selected.currency)}</strong> · {selected.unit} · {selected.stock} available</p><button className="primary" disabled={!selected.stock || disabled} onClick={() => { onAdd(selected); setSelected(null) }}>Add to cart</button></div></div>}
+    {selected && <div className="modal-backdrop" role="presentation" onClick={() => setSelected(null)}><div className="modal" role="dialog" aria-modal="true" aria-labelledby="product-title" onClick={(event) => event.stopPropagation()}><button className="close" aria-label="Close product details" onClick={() => setSelected(null)}>×</button><div className="product-detail-image"><ProductImage product={selected} large /></div><h2 id="product-title">{selected.name}</h2><p>{selected.description}</p><p><strong>{money(selected.price, selected.currency)}</strong> · {selected.unit} · {selected.stock} available</p><button className="primary" disabled={!selected.stock || disabled} onClick={() => { onAdd(selected); setSelected(null) }}>Add to cart</button></div></div>}
   </section>
 }

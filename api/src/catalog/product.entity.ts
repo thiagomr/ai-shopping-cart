@@ -5,6 +5,7 @@ export class Product {
   @PrimaryGeneratedColumn('uuid') id!: string;
   @Column({ length: 200 }) name!: string;
   @Column('text') description!: string;
+  @Column({ name: 'image_url', length: 500 }) imageUrl!: string;
   @Column('numeric', { precision: 10, scale: 2 }) price!: string;
   @Column({ length: 3, default: 'USD' }) currency!: string;
   @Index() @Column({ length: 80 }) category!: string;

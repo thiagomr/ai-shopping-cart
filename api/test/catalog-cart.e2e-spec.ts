@@ -8,7 +8,7 @@ import { CartService } from '../src/cart/cart.service';
 
 describe('catalog and cart HTTP contracts', () => {
   let app: INestApplication;
-  const catalog = { query: jest.fn(async () => [{ id: 'p1', name: 'Beans' }]), findById: jest.fn(async () => ({ id: 'p1', name: 'Beans' })) };
+  const catalog = { query: jest.fn(async () => [{ id: 'p1', name: 'Beans', imageUrl: 'https://example.com/beans.jpg' }]), findById: jest.fn(async () => ({ id: 'p1', name: 'Beans', imageUrl: 'https://example.com/beans.jpg' })) };
   const carts = { create: jest.fn(async () => ({ id: 'c1' })), get: jest.fn(async () => ({ id: 'c1', total: 3.5 })), add: jest.fn(async () => ({ id: 'c1', total: 3.5 })), update: jest.fn(), remove: jest.fn() };
 
   beforeAll(async () => {
@@ -21,7 +21,7 @@ describe('catalog and cart HTTP contracts', () => {
 
   it('creates a cart and returns catalog products', async () => {
     await request(app.getHttpServer()).post('/carts').expect(201).expect({ id: 'c1' });
-    await request(app.getHttpServer()).get('/products').expect(200).expect([{ id: 'p1', name: 'Beans' }]);
+    await request(app.getHttpServer()).get('/products').expect(200).expect([{ id: 'p1', name: 'Beans', imageUrl: 'https://example.com/beans.jpg' }]);
   });
 
   it('rejects invalid quantities at the HTTP boundary', async () => {

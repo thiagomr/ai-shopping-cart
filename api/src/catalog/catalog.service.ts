@@ -47,7 +47,7 @@ export class CatalogService implements ProductSearchService {
   }
 
   toSearchResult(product: Product) {
-    return { id: product.id, name: product.name, price: Number(product.price), currency: product.currency, category: product.category, unit: product.unit, stock: product.stock, tags: product.tags, dietary: product.dietary };
+    return { id: product.id, name: product.name, description: product.description, price: Number(product.price), currency: product.currency, category: product.category, unit: product.unit, stock: product.stock, tags: product.tags, dietary: product.dietary, imageUrl: product.imageUrl };
   }
 
   query(dto: ProductQueryDto): Promise<Product[]> { return this.search({ ...dto, diet: dto.diet ? dto.diet.split(',').map((value) => value.trim()).filter(Boolean) : undefined }); }

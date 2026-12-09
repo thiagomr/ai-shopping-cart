@@ -2,7 +2,7 @@ import { BadRequestException } from '@nestjs/common';
 import { AssistantService } from './assistant.service';
 
 describe('AssistantService', () => {
-  const product = { id: '11111111-1111-4111-8111-111111111111', name: 'Beans', price: '3.50', stock: 10 };
+  const product = { id: '11111111-1111-4111-8111-111111111111', name: 'Beans', price: '3.50', stock: 10, imageUrl: 'https://example.com/beans.jpg' };
   const runRepo = { create: jest.fn((value) => value), save: jest.fn(async (value) => value) };
   const catalog = { search: jest.fn(async () => [product]), toSearchResult: jest.fn(() => product), findById: jest.fn(async (id: string) => id === product.id ? product : Promise.reject(new Error('missing'))) };
   const client = (responses: unknown[]) => ({ respond: jest.fn(async () => responses.shift()) });
@@ -12,6 +12,7 @@ describe('AssistantService', () => {
     const service = new AssistantService(ai as never, catalog as never, runRepo as never);
     const result = await service.chat({ cartId: '11111111-1111-4111-8111-111111111111', message: 'beans' });
     expect(result.totals).toMatchObject({ proposed: 7, withinBudget: true });
+    expect(result.recommendations[0].imageUrl).toBe(product.imageUrl);
     expect(catalog.search).toHaveBeenCalled();
   });
 

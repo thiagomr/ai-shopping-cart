@@ -11,6 +11,12 @@ import { ChatDto } from './chat.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
+type ChatResponse = Omit<FinalResponse, 'recommendations'> & {
+  recommendations: Array<FinalResponse['recommendations'][number] & { imageUrl: string }>;
+  totals: { proposed: number; cart: number; budget?: number; withinBudget?: boolean };
+  requestId: string;
+};
+
 @Injectable()
 export class AssistantService {
   private readonly logger = new Logger(AssistantService.name);
@@ -23,7 +29,7 @@ export class AssistantService {
     @InjectRepository(AssistantMessage) private readonly messageRepository?: Repository<AssistantMessage>,
   ) {}
 
-  async chat(input: ChatDto): Promise<FinalResponse & { totals: { proposed: number; cart: number; budget?: number; withinBudget?: boolean }; requestId: string }> {
+  async chat(input: ChatDto): Promise<ChatResponse> {
     const requestId = randomUUID();
     const started = Date.now();
     this.logger.log(JSON.stringify({ event: 'assistant.request.started', requestId, cartId: input.cartId, conversationId: input.conversationId }));
@@ -75,7 +81,7 @@ export class AssistantService {
         for (const recommendation of parsed.data.recommendations) {
           try {
             const product = await this.catalog.findById(recommendation.productId);
-            if (product.stock >= recommendation.quantity) valid.push({ ...recommendation, name: product.name, price: Number(product.price) });
+            if (product.stock >= recommendation.quantity) valid.push({ ...recommendation, name: product.name, price: Number(product.price), imageUrl: product.imageUrl });
           } catch {
             continue;
           }

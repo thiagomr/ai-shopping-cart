@@ -5,10 +5,10 @@ afterEach(() => vi.restoreAllMocks())
 
 describe('typed API client', () => {
   it('maps catalog filters into a request and returns products', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify([{ id: 'p1', name: 'Beans' }]), { status: 200 }))
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify([{ id: 'p1', name: 'Beans', imageUrl: 'https://example.com/beans.jpg' }]), { status: 200 }))
     vi.stubGlobal('fetch', fetchMock)
 
-    await expect(api.products({ query: 'beans', diet: 'vegan', maxPrice: '5', inStockOnly: true })).resolves.toEqual([{ id: 'p1', name: 'Beans' }])
+    await expect(api.products({ query: 'beans', diet: 'vegan', maxPrice: '5', inStockOnly: true })).resolves.toEqual([{ id: 'p1', name: 'Beans', imageUrl: 'https://example.com/beans.jpg' }])
     expect(fetchMock).toHaveBeenCalledWith('/products?limit=50&query=beans&diet=vegan&maxPrice=5&inStockOnly=true', expect.objectContaining({ headers: { 'Content-Type': 'application/json' } }))
   })
 

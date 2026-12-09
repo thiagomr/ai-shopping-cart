@@ -2,6 +2,7 @@ export type Product = {
   id: string
   name: string
   description: string
+  imageUrl: string
   price: number | string
   currency: string
   category: string
@@ -13,7 +14,7 @@ export type Product = {
 
 export type CartItem = { id: string; product: Product; quantity: number }
 export type Cart = { id: string; status: 'active' | 'checked_out'; items: CartItem[]; total: number }
-export type Recommendation = { productId: string; name: string; price: number; quantity: number; reason: string }
+export type Recommendation = { productId: string; name: string; imageUrl: string; price: number; quantity: number; reason: string }
 export type AssistantResponse = {
   message: string
   followUp?: string
