@@ -77,7 +77,12 @@ implementation checklist.
 
 ## Frontend storefront
 
-- The Vite React app provides `/shop`, `/cart`, `/assistant`, and `/admin`
+- The Vite React app provides `/shop`, `/cart`, `/assistant`, `/admin`,
+  `/review`, and `/confirmation` views with client-side navigation. Review
+  uses the server-backed cart total and carries AI-origin labels into an
+  in-memory confirmation snapshot. Confirming removes active cart items,
+  creates a fresh anonymous cart, clears transient AI markers, and never sends
+  payment or order requests.
   views with client-side navigation.
 - The storefront fetches the catalog, maintains a locally stored anonymous
   cart ID, and delegates cart mutations to the API.

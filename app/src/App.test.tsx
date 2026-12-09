@@ -126,4 +126,57 @@ describe('catalog and cart flow', () => {
     await waitFor(() => expect(screen.getByText(/Page 1 of 2/)).toBeInTheDocument())
     expect(screen.getByRole('button', { name: 'Previous' })).toBeEnabled()
   })
+
+  it('reviews a populated cart and confirms it into a fresh cart', async () => {
+    const populatedCart = { ...cart, items: [{ id: 'i1', product, quantity: 2 }], total: 5 }
+    const freshCart = { id: 'cart-2', status: 'active' }
+    window.history.replaceState({}, '', '/review')
+    localStorage.setItem('grocery-cart-id', 'cart-1')
+    vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) => {
+      if (url === '/carts/cart-1') return Promise.resolve(new Response(JSON.stringify(populatedCart), { status: 200 }))
+      if (init?.method === 'DELETE') return Promise.resolve(new Response(JSON.stringify({ ...populatedCart, items: [], total: 0 }), { status: 200 }))
+      if (init?.method === 'POST' && url === '/carts') return Promise.resolve(new Response(JSON.stringify(freshCart), { status: 200 }))
+      return Promise.resolve(new Response(JSON.stringify(cart), { status: 200 }))
+    }))
+
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Review your order' })).toBeInTheDocument()
+    expect(screen.getByText('Black beans')).toBeInTheDocument()
+    expect(screen.queryByText('Suggested by AI Assistant')).not.toBeInTheDocument()
+    expect(screen.getAllByText(/5[.,]00/).length).toBeGreaterThan(0)
+    fireEvent.click(screen.getByRole('button', { name: /Confirm demo order/ }))
+    expect(await screen.findByRole('heading', { name: 'Thanks for shopping with us.' })).toBeInTheDocument()
+    expect(screen.getByText('FC-', { exact: false })).toBeInTheDocument()
+    expect(localStorage.getItem('grocery-cart-id')).toBe('cart-2')
+    expect(screen.getByRole('link', { name: /Cart 0/ })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Back to the market' }))
+    expect(window.location.pathname).toBe('/shop')
+  })
+
+  it('redirects an empty review to the shop with an explanation', async () => {
+    window.history.replaceState({}, '', '/review')
+    render(<App />)
+    expect(await screen.findByText('Your cart is empty, so there is nothing to review.')).toBeInTheDocument()
+    expect(window.location.pathname).toBe('/shop')
+  })
+
+  it('keeps cleanup failures on review and retries confirmation', async () => {
+    const populatedCart = { ...cart, items: [{ id: 'i1', product, quantity: 1 }], total: 2.5 }
+    let removeAttempts = 0
+    window.history.replaceState({}, '', '/review')
+    localStorage.setItem('grocery-cart-id', 'cart-1')
+    vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) => {
+      if (url === '/carts/cart-1') return Promise.resolve(new Response(JSON.stringify(populatedCart), { status: 200 }))
+      if (init?.method === 'DELETE' && removeAttempts++ === 0) return Promise.resolve(new Response(JSON.stringify({ message: 'Temporary cleanup failure' }), { status: 503 }))
+      if (init?.method === 'DELETE') return Promise.resolve(new Response(JSON.stringify({ ...populatedCart, items: [], total: 0 }), { status: 200 }))
+      if (init?.method === 'POST' && url === '/carts') return Promise.resolve(new Response(JSON.stringify({ ...cart, id: 'cart-2' }), { status: 200 }))
+      return Promise.resolve(new Response(JSON.stringify(cart), { status: 200 }))
+    }))
+
+    render(<App />)
+    fireEvent.click(await screen.findByRole('button', { name: /Confirm demo order/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Temporary cleanup failure')
+    fireEvent.click(screen.getByRole('button', { name: 'Retry' }))
+    expect(await screen.findByRole('heading', { name: 'Thanks for shopping with us.' })).toBeInTheDocument()
+  })
 })
