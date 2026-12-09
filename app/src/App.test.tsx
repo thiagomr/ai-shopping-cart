@@ -20,6 +20,45 @@ describe('catalog and cart flow', () => {
     }))
   })
 
+  it('keeps search in the catalog and exposes an accessible header cart', async () => {
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'Shop the market' })).toBeInTheDocument()
+    expect(screen.queryByRole('searchbox', { name: 'Search groceries' })).not.toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Search products...')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Cart 0 items' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Open FreshCart assistant' })).toBeInTheDocument()
+  })
+
+  it('opens the mobile assistant overlay without changing the route or losing its flow', async () => {
+    render(<App />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Open FreshCart assistant' }))
+    expect(screen.getByRole('dialog', { name: 'Ask FreshCart' })).toBeInTheDocument()
+    const input = screen.getByRole('textbox', { name: 'Ask the grocery assistant' })
+    fireEvent.change(input, { target: { value: 'beans for dinner' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Ask' }))
+    expect(await screen.findByText('Here are some beans.')).toBeInTheDocument()
+    expect(window.location.pathname).toBe('/shop')
+    fireEvent.click(screen.getByRole('button', { name: 'Close FreshCart assistant' }))
+    expect(screen.queryByRole('dialog', { name: 'Ask FreshCart' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Open FreshCart assistant' })).toHaveFocus()
+  })
+
+  it('renders the catalog product grid structure for multiple cards', async () => {
+    const products = [
+      product,
+      { ...product, id: 'p2', name: 'Brown rice', category: 'pantry' },
+      { ...product, id: 'p3', name: 'Fresh apples', category: 'produce' },
+    ]
+    vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) => {
+      if (url.startsWith('/products')) return Promise.resolve(new Response(JSON.stringify(products), { status: 200 }))
+      if (init?.method === 'POST' && url === '/carts') return Promise.resolve(new Response(JSON.stringify(cart), { status: 200 }))
+      return Promise.resolve(new Response(JSON.stringify(cart), { status: 200 }))
+    }))
+    const { container } = render(<App />)
+    expect(await screen.findByText('Fresh apples')).toBeInTheDocument()
+    expect(container.querySelectorAll('.products > .product-card')).toHaveLength(3)
+  })
+
   it('creates an anonymous cart, filters products, and adds a product', async () => {
     render(<App />)
     expect(await screen.findByText('Black beans')).toBeInTheDocument()
