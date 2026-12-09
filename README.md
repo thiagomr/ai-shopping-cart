@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/acdd0c28-a498-4377-b200-40ec1fbaecd4
+
 # AI-powered shopping cart
 
 AI Shopping Cart is a grocery storefront where shoppers browse a real
