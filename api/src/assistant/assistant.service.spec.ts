@@ -61,4 +61,32 @@ describe('AssistantService', () => {
     const exhausted = new AssistantService({ respond: jest.fn().mockResolvedValue({ toolCalls: [{ id: '1', name: 'search_products', arguments: { query: 'x' } }] }) } as never, catalog as never, runRepo as never);
     await expect(exhausted.chat({ cartId: product.id, message: 'x' })).rejects.toThrow('iteration limit');
   });
+
+  it('records known usage cost, conversation messages, and success metrics', async () => {
+    const previousModel = process.env.OPENAI_MODEL;
+    process.env.OPENAI_MODEL = 'gpt-4.1-mini';
+    const conversations = { create: jest.fn((value) => value), save: jest.fn(async () => ({ id: 'conversation-1' })) };
+    const messages = { create: jest.fn((value) => value), save: jest.fn(async (value) => value) };
+    const metrics = { increment: jest.fn() };
+    const ai = { respond: jest.fn().mockResolvedValue({ usage: { inputTokens: 1000, outputTokens: 500 }, final: { message: 'Beans', recommendations: [] } }) };
+    try {
+      const service = new AssistantService(ai as never, catalog as never, runRepo as never, metrics as never, conversations as never, messages as never);
+      await service.chat({ cartId: product.id, message: 'beans' });
+      expect(runRepo.save).toHaveBeenLastCalledWith(expect.objectContaining({ costStatus: 'known', costUsd: '0.001200' }));
+      expect(messages.save).toHaveBeenCalledWith(expect.objectContaining({ role: 'user', conversationId: 'conversation-1' }));
+      expect(messages.save).toHaveBeenCalledWith(expect.objectContaining({ role: 'assistant', conversationId: 'conversation-1' }));
+      expect(metrics.increment).toHaveBeenCalledWith('ai_requests_total', { model: 'gpt-4.1-mini', outcome: 'success' });
+    } finally {
+      if (previousModel === undefined) delete process.env.OPENAI_MODEL;
+      else process.env.OPENAI_MODEL = previousModel;
+    }
+  });
+
+  it('records error metrics when the model loop fails', async () => {
+    const metrics = { increment: jest.fn() };
+    const ai = { respond: jest.fn().mockRejectedValue(new Error('provider failed')) };
+    const service = new AssistantService(ai as never, catalog as never, runRepo as never, metrics as never);
+    await expect(service.chat({ cartId: product.id, message: 'beans' })).rejects.toThrow('provider failed');
+    expect(metrics.increment).toHaveBeenCalledWith('ai_requests_total', { model: expect.any(String), outcome: 'error' });
+  });
 });
