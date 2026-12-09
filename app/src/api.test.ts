@@ -30,4 +30,13 @@ describe('typed API client', () => {
     await api.chat({ cartId: 'cart-1', message: 'ingredients for tacos' })
     expect(fetchMock.mock.calls[0][1]).toMatchObject({ method: 'POST', body: JSON.stringify({ cartId: 'cart-1', message: 'ingredients for tacos' }) })
   })
+
+  it('maps admin date and pagination filters', async () => {
+    const response = { items: [], pagination: { page: 2, pageSize: 10, total: 0, totalPages: 0 }, summary: { totalRuns: 0, successfulRuns: 0, failedRuns: 0, inputTokens: 0, outputTokens: 0, toolCalls: 0, knownCostUsd: 0 }, range: { from: '', to: '' } }
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(response), { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+
+    await expect(api.adminRuns({ from: '2026-12-01', to: '2026-12-09', page: 2, pageSize: 10 })).resolves.toEqual(response)
+    expect(fetchMock).toHaveBeenCalledWith('/admin/assistant-runs?from=2026-12-01&to=2026-12-09&page=2&pageSize=10', expect.objectContaining({ headers: { 'Content-Type': 'application/json' } }))
+  })
 })

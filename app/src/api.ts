@@ -24,6 +24,26 @@ export type AssistantResponse = {
   totals: { proposed: number; cart: number; budget?: number; withinBudget?: boolean }
   requestId: string
 }
+export type AdminRun = {
+  id: string
+  requestId: string
+  model: string
+  status: 'success' | 'error'
+  error: string | null
+  latencyMs: number
+  toolCallsCount: number
+  inputTokens: number | null
+  outputTokens: number | null
+  costUsd: string | null
+  costStatus: 'known' | 'unknown'
+  createdAt: string
+}
+export type AdminRunsResponse = {
+  items: AdminRun[]
+  pagination: { page: number; pageSize: number; total: number; totalPages: number }
+  summary: { totalRuns: number; successfulRuns: number; failedRuns: number; inputTokens: number; outputTokens: number; toolCalls: number; knownCostUsd: number }
+  range: { from: string; to: string }
+}
 
 const baseUrl = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')
 
@@ -60,6 +80,13 @@ export const api = {
   updateItem: (id: string, productId: string, quantity: number) => request<Cart>(`/carts/${id}/items/${productId}`, { method: 'PATCH', body: JSON.stringify({ quantity }) }),
   removeItem: (id: string, productId: string) => request<Cart>(`/carts/${id}/items/${productId}`, { method: 'DELETE' }),
   chat: (payload: { cartId: string; conversationId?: string; message: string }) => request<AssistantResponse>('/assistant/chat', { method: 'POST', body: JSON.stringify(payload) }),
+  adminRuns: (params: { from?: string; to?: string; page?: number; pageSize?: number } = {}) => {
+    const search = new URLSearchParams()
+    Object.entries(params).forEach(([key, value]) => {
+      if (value !== undefined && value !== '') search.set(key, String(value))
+    })
+    return request<AdminRunsResponse>(`/admin/assistant-runs?${search}`)
+  },
 }
 
 export const cartStorageKey = 'grocery-cart-id'

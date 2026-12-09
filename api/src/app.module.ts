@@ -11,6 +11,7 @@ import { AssistantRun } from './assistant/assistant.entity';
 import { AssistantModule } from './assistant/assistant.module';
 import { Conversation } from './assistant/conversation.entity';
 import { AssistantMessage } from './assistant/message.entity';
+import { MetricsModule } from './metrics/metrics.module';
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { AssistantMessage } from './assistant/message.entity';
     CatalogModule,
     CartModule,
     AssistantModule,
+    MetricsModule,
   ],
   controllers: [HealthController],
 })

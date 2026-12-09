@@ -4,5 +4,5 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  server: { proxy: { '/products': 'http://localhost:3000', '/carts': 'http://localhost:3000', '/assistant': 'http://localhost:3000' } },
+  server: { proxy: { '/products': 'http://localhost:3000', '/carts': 'http://localhost:3000', '/assistant': 'http://localhost:3000', '/admin': 'http://localhost:3000' } },
 })

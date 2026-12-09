@@ -66,4 +66,25 @@ describe('catalog and cart flow', () => {
     expect(await screen.findByRole('dialog')).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Black beans' })).toHaveAttribute('src', product.imageUrl)
   })
+
+  it('navigates to Admin and renders operation history with pagination', async () => {
+    window.history.replaceState({}, '', '/admin')
+    vi.stubGlobal('fetch', vi.fn((url: string) => {
+      if (url.startsWith('/admin/assistant-runs')) return Promise.resolve(new Response(JSON.stringify({
+        items: [{ id: 'run-1', requestId: 'request-1', model: 'gpt-test', status: 'success', error: null, latencyMs: 120, toolCallsCount: 2, inputTokens: 10, outputTokens: 20, costUsd: '0.0012', costStatus: 'known', createdAt: '2026-12-09T12:00:00.000Z' }],
+        pagination: { page: 1, pageSize: 10, total: 11, totalPages: 2 },
+        summary: { totalRuns: 11, successfulRuns: 10, failedRuns: 1, inputTokens: 100, outputTokens: 200, toolCalls: 4, knownCostUsd: 0.0123 },
+        range: { from: '2026-12-01T00:00:00.000Z', to: '2026-12-09T00:00:00.000Z' },
+      }), { status: 200 }))
+      return Promise.resolve(new Response(JSON.stringify(cart), { status: 200 }))
+    }))
+    render(<App />)
+    expect(await screen.findByRole('heading', { name: 'AI operations.' })).toBeInTheDocument()
+    expect(await screen.findByText('gpt-test')).toBeInTheDocument()
+    expect(screen.getByText('$0.0012')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Next' })).toBeEnabled()
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    await waitFor(() => expect(screen.getByText(/Page 1 of 2/)).toBeInTheDocument())
+    expect(screen.getByRole('button', { name: 'Previous' })).toBeEnabled()
+  })
 })

@@ -4,6 +4,7 @@ import { AssistantPanel } from './features/assistant/AssistantPanel'
 import { useAssistant } from './features/assistant/useAssistant'
 import { CartPanel } from './features/cart/CartPanel'
 import { CatalogSection } from './features/catalog/CatalogSection'
+import { AdminPanel } from './features/admin/AdminPanel'
 import { type CatalogFilters } from './features/catalog/useCatalog'
 import { useCart } from './features/cart/useCart'
 import './App.css'
@@ -37,13 +38,14 @@ function App() {
   return <main>
     <header className="topbar">
       <a className="brand" href="/shop" onClick={(event) => navigate(event, '/shop')}><span className="brand-mark" aria-hidden="true">F</span><span>Fresh<em>Cart</em></span></a>
-      <nav className="store-nav" aria-label="Store navigation"><a className={isCatalog ? 'active' : ''} href="/shop" onClick={(event) => navigate(event, '/shop')}>Shop</a><a className={path === '/assistant' ? 'active' : ''} href="/assistant" onClick={(event) => navigate(event, '/assistant')}>Ask FreshCart</a><a className={isCart ? 'active' : ''} href="/cart" onClick={(event) => navigate(event, '/cart')}>Cart</a></nav>
+      <nav className="store-nav" aria-label="Store navigation"><a className={isCatalog ? 'active' : ''} href="/shop" onClick={(event) => navigate(event, '/shop')}>Shop</a><a className={path === '/assistant' ? 'active' : ''} href="/assistant" onClick={(event) => navigate(event, '/assistant')}>Ask FreshCart</a><a className={isCart ? 'active' : ''} href="/cart" onClick={(event) => navigate(event, '/cart')}>Cart</a><a className={path === '/admin' ? 'active' : ''} href="/admin" onClick={(event) => navigate(event, '/admin')}>Admin</a></nav>
       <label className="header-search"><span aria-hidden="true">⌕</span><span className="sr-only">Search groceries</span><input type="search" placeholder="Search the market" value={filters.query} onChange={(event) => { updateFilters({ ...filters, query: event.target.value }); if (!isCatalog) { window.history.pushState({}, '', '/shop'); setPath('/shop') } }} /></label>
       <a className="cart-link" href="/cart" onClick={(event) => navigate(event, '/cart')}>Cart <span className="count">{cartState.itemCount}</span></a>
     </header>
     {isCatalog && <><section className="hero"><div><p className="eyebrow">Good morning, shopper</p><h1>Good food, already considered.</h1><p>Everyday groceries from a market that feels close to home.</p></div><div className="market-note"><span className="note-dot" /> Market open <span>/</span> {cartState.itemCount} in your cart</div></section><div className="layout"><CatalogSection filters={filters} cart={cartState.cart} onFiltersChange={updateFilters} onAdd={add} onDecrease={(productId, quantity) => mutateProduct(productId, () => api.updateItem(cartState.cartId!, productId, quantity))} onRemove={(productId) => mutateProduct(productId, () => api.removeItem(cartState.cartId!, productId))} onIncrease={(productId, quantity) => mutateProduct(productId, () => api.updateItem(cartState.cartId!, productId, quantity))} busyProductId={busyProductId} disabled={cartState.loading && !cartState.cart} /></div></>}
     {isCart && <section className="page-layout"><div className="page-heading"><p className="eyebrow">Your selections</p><h1>Take a closer look.</h1><p>Review your groceries and make any last changes before you head back to the market.</p></div><CartPanel cart={cartState.cart} error={cartState.error} loading={cartState.loading} itemCount={cartState.itemCount} onRetry={cartState.retry} onDecrease={(productId, quantity) => { if (cartState.cartId) void cartState.mutate(() => api.updateItem(cartState.cartId!, productId, quantity)) }} onIncrease={(productId, quantity) => { if (cartState.cartId) void cartState.mutate(() => api.updateItem(cartState.cartId!, productId, quantity)) }} onRemove={(productId) => { if (cartState.cartId) void cartState.mutate(() => api.removeItem(cartState.cartId!, productId)) }} /></section>}
     {path === '/assistant' && <section className="page-layout assistant-page"><div className="page-heading"><p className="eyebrow">A little help from FreshCart</p><h1>What are you cooking?</h1><p>Ask for ingredients, compare options, or build a meal from the market.</p></div><AssistantPanel {...assistant} busy={cartState.loading} /></section>}
+    {path === '/admin' && <AdminPanel />}
   </main>
 }
 

@@ -10,6 +10,8 @@ import { AssistantMessage } from './message.entity';
 import { ChatDto } from './chat.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { calculateCost } from './pricing';
+import { MetricsService } from '../metrics/metrics.service';
 
 type ChatResponse = Omit<FinalResponse, 'recommendations'> & {
   recommendations: Array<FinalResponse['recommendations'][number] & { imageUrl: string }>;
@@ -25,6 +27,7 @@ export class AssistantService {
     private readonly ai: AiService,
     private readonly catalog: CatalogService,
     @InjectRepository(AssistantRun) private readonly runs: Repository<AssistantRun>,
+    private readonly metrics: MetricsService = new MetricsService(),
     @InjectRepository(Conversation) private readonly conversations?: Repository<Conversation>,
     @InjectRepository(AssistantMessage) private readonly messageRepository?: Repository<AssistantMessage>,
   ) {}
@@ -32,6 +35,8 @@ export class AssistantService {
   async chat(input: ChatDto): Promise<ChatResponse> {
     const requestId = randomUUID();
     const started = Date.now();
+    this.hasInputUsage = false;
+    this.hasOutputUsage = false;
     this.logger.log(JSON.stringify({ event: 'assistant.request.started', requestId, cartId: input.cartId, conversationId: input.conversationId }));
     const messages: AIMessage[] = [{
       role: 'system',
@@ -49,6 +54,8 @@ export class AssistantService {
         this.logger.debug(JSON.stringify({ event: 'assistant.model.request', requestId, iteration: iteration + 1 }));
         const response = await this.ai.respond({ messages, tools: ['search_products'], signal: new AbortController().signal });
         toolCallsCount += response.toolCalls?.length ?? 0;
+        if (response.usage?.inputTokens !== undefined) this.hasInputUsage = true;
+        if (response.usage?.outputTokens !== undefined) this.hasOutputUsage = true;
         inputTokens += response.usage?.inputTokens ?? 0;
         outputTokens += response.usage?.outputTokens ?? 0;
         if (response.toolCalls?.length) {
@@ -101,9 +108,10 @@ export class AssistantService {
           : overBudget
             ? `The available in-stock products total $${proposed.toFixed(2)}, which is over your $${parsed.data.budget?.toFixed(2)} budget.`
             : parsed.data.message;
-        await this.runs.save(this.runs.create({ requestId, toolCallsCount, inputTokens, outputTokens, latencyMs: Date.now() - started, model: process.env.AI_MODEL ?? 'configured-model', promptVersion: 'system.v1' }));
+        await this.saveRun({ requestId, toolCallsCount, inputTokens, outputTokens, latencyMs: Date.now() - started, model: this.model });
         if (conversation && this.messageRepository) await this.messageRepository.save(this.messageRepository.create({ conversationId: conversation.id, role: 'assistant', content: responseMessage }));
         this.logger.log(JSON.stringify({ event: 'assistant.request.completed', requestId, latencyMs: Date.now() - started, toolCallsCount, recommendationCount: valid.length }));
+        this.recordMetrics('success', this.model, inputTokens, outputTokens, toolCallsCount, this.lastCost);
         return {
           ...parsed.data,
           ...(noMatches ? {
@@ -119,9 +127,31 @@ export class AssistantService {
       }
       throw new BadRequestException({ message: 'Assistant iteration limit reached', requestId });
     } catch (error) {
-      await this.runs.save(this.runs.create({ requestId, toolCallsCount, inputTokens, outputTokens, latencyMs: Date.now() - started, error: String(error) }));
+      const cost = calculateCost(this.model, inputTokens || undefined, outputTokens || undefined);
+      await this.saveRun({ requestId, toolCallsCount, inputTokens, outputTokens, latencyMs: Date.now() - started, model: this.model, error: String(error) });
+      this.recordMetrics('error', this.model, inputTokens, outputTokens, toolCallsCount, cost);
       this.logger.error(JSON.stringify({ event: 'assistant.request.failed', requestId, latencyMs: Date.now() - started, error: String(error) }));
       throw error;
     }
+
+  }
+
+  private model = process.env.OPENAI_MODEL ?? process.env.AI_MODEL ?? 'configured-model';
+  private hasInputUsage = false;
+  private hasOutputUsage = false;
+  private lastCost = calculateCost(this.model);
+
+  private async saveRun(input: { requestId: string; toolCallsCount: number; inputTokens: number; outputTokens: number; latencyMs: number; model: string; error?: string }): Promise<void> {
+    const cost = calculateCost(input.model, this.hasInputUsage ? input.inputTokens : undefined, this.hasOutputUsage ? input.outputTokens : undefined);
+    this.lastCost = cost;
+    await this.runs.save(this.runs.create({ ...input, costUsd: cost.costUsd === null ? null : cost.costUsd.toFixed(6), costStatus: cost.costStatus }));
+  }
+
+  private recordMetrics(outcome: 'success' | 'error', model: string, inputTokens: number, outputTokens: number, toolCalls: number, cost: ReturnType<typeof calculateCost>): void {
+    this.metrics.increment('ai_requests_total', { model, outcome });
+    this.metrics.increment('ai_tokens_total', { model, direction: 'input' }, inputTokens);
+    this.metrics.increment('ai_tokens_total', { model, direction: 'output' }, outputTokens);
+    this.metrics.increment('ai_tool_calls_total', { model }, toolCalls);
+    if (cost.costUsd !== null) this.metrics.increment('ai_cost_usd_total', { model }, cost.costUsd);
   }
 }

@@ -2,7 +2,9 @@
 
 ## Backend MVP
 
-The NestJS backend uses PostgreSQL as its source of truth. Start the database and API with `docker compose up --build`, then open Swagger at <http://localhost:3000/docs>.
+The NestJS backend uses PostgreSQL as its source of truth. Start the database, API, Prometheus, and Grafana with `docker compose up --build`, then open Swagger at <http://localhost:3000/docs>, Prometheus at <http://localhost:9090>, or the management dashboard at <http://localhost:3001>.
+
+The local observability stack assumes the API is healthy on port 3000 and scrapes `/metrics` every 15 seconds. Grafana is configured for anonymous read-only access for local development; the persisted `prometheus-data` and `grafana-data` volumes retain local state. Set `OPENAI_API_KEY` in `api/.env` when exercising assistant traffic, then open the provisioned **AI Shopping Cart Management** dashboard in Grafana.
 
 For local development:
 

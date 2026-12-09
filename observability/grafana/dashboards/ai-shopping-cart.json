@@ -1,0 +1,22 @@
+{
+  "annotations": {"list": []},
+  "editable": false,
+  "graphTooltip": 1,
+  "panels": [
+    {"title": "HTTP request rate", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}, "targets": [{"expr": "sum by (route) (rate(http_requests_total[$__rate_interval]))", "legendFormat": "{{route}}"}]},
+    {"title": "HTTP error rate", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}, "targets": [{"expr": "sum(rate(http_errors_total[$__rate_interval]))", "legendFormat": "errors"}]},
+    {"title": "HTTP latency p95", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}, "targets": [{"expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_ms_bucket[$__rate_interval])))", "legendFormat": "p95 ms"}]},
+    {"title": "AI requests and outcomes", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}, "targets": [{"expr": "sum by (outcome) (rate(ai_requests_total{model=~\"$model\"}[$__rate_interval]))", "legendFormat": "{{outcome}}"}]},
+    {"title": "Token usage", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16}, "targets": [{"expr": "sum by (direction) (rate(ai_tokens_total{model=~\"$model\"}[$__rate_interval]))", "legendFormat": "{{direction}}"}]},
+    {"title": "Tool calls", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 16}, "targets": [{"expr": "sum(rate(ai_tool_calls_total{model=~\"$model\"}[$__rate_interval]))", "legendFormat": "calls"}]},
+    {"title": "AI cost", "type": "timeseries", "gridPos": {"h": 8, "w": 24, "x": 0, "y": 24}, "targets": [{"expr": "sum by (model) (rate(ai_cost_usd_total{model=~\"$model\"}[$__rate_interval]))", "legendFormat": "{{model}}"}]}
+  ],
+  "refresh": "15s",
+  "schemaVersion": 39,
+  "tags": ["management", "ai"],
+  "templating": {"list": [{"name": "model", "type": "query", "label": "Model", "query": "label_values(ai_requests_total, model)", "includeAll": true, "multi": true, "current": {"text": "All", "value": "$__all"}}]},
+  "time": {"from": "now-6h", "to": "now"},
+  "title": "AI Shopping Cart Management",
+  "uid": "ai-shopping-cart-management",
+  "version": 1
+}
