@@ -2,6 +2,11 @@
 
 A portfolio project showing practical AI engineering: a shopping cart where the user describes what they need in natural language and an AI assistant proposes real products from a real catalog.
 
+> **Roadmap status:** This document records the intended roadmap and proposed
+> designs. It is not a feature inventory. For behavior verified in the current
+> codebase, see the [implemented-feature inventory](./implemented-features.md)
+> and [system architecture](./design/system-architecture.md).
+
 **Stack:** Node.js, NestJS, PostgreSQL, TypeORM, React, OpenAI API/SDK.
 **Approach:** backend-first, simple first, complexity added in phases.
 
@@ -58,7 +63,11 @@ The LLM is the **interpreter, planner, and explainer**. It is not the source of 
 
 ---
 
-## 4. Complete user flow
+## 4. Target assistant flow
+
+The flow below describes the intended end state and includes roadmap items that
+are not all implemented yet. Do not use it as an API reference for the current
+application.
 
 Example message: *"I'm cooking vegetarian tacos for 4, budget $30."*
 

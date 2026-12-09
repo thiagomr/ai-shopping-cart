@@ -1,10 +1,49 @@
 # AI-powered shopping cart
 
-## Backend MVP
+AI Shopping Cart is a grocery storefront where shoppers browse a real
+catalog, manage an anonymous cart, and ask an assistant for validated product
+recommendations. PostgreSQL is the source of truth for products, stock, cart
+quantities, and totals; the model can propose, but it cannot bypass backend
+rules.
 
-The NestJS backend uses PostgreSQL as its source of truth. Start the database, API, Prometheus, and Grafana with `docker compose up --build`, then open Swagger at <http://localhost:3000/docs>, Prometheus at <http://localhost:9090>, or the management dashboard at <http://localhost:3001>.
+## Documentation
 
-The local observability stack assumes the API is healthy on port 3000 and scrapes `/metrics` every 15 seconds. Grafana is configured for anonymous read-only access for local development; the persisted `prometheus-data` and `grafana-data` volumes retain local state. Set `OPENAI_API_KEY` in `api/.env` when exercising assistant traffic, then open the provisioned **AI Shopping Cart Management** dashboard in Grafana.
+- [Project overview](docs/project-overview.md): product purpose, user flow,
+  stack, local setup, and current boundaries.
+- [Implemented feature inventory](docs/implemented-features.md): verified
+  catalog, cart, assistant, frontend, persistence, admin, and observability
+  behavior.
+- [System architecture](docs/design/system-architecture.md): Mermaid
+  component diagram and request/data flows.
+- [Project plan](docs/plan.md): roadmap and proposed future work, not an
+  inventory of currently available features.
+
+## Current capabilities and boundaries
+
+The React/Vite app supports catalog browsing, filters, cart mutations,
+assistant recommendations, assistant-added cart labeling, and an admin view
+of assistant operations. The NestJS API provides catalog, cart, assistant,
+admin-runs, health, Swagger, and Prometheus endpoints. The assistant requires
+`OPENAI_API_KEY`; without it, catalog and cart requests continue to work but
+assistant requests return `503 Service Unavailable` after retries.
+
+Authentication, payments, checkout, shipping, inventory reservation, direct
+assistant cart tools, and streaming are not implemented.
+
+## Quick start
+
+The complete setup and service details are in the
+[project overview](docs/project-overview.md). The root Docker Compose stack
+starts PostgreSQL, the API, Prometheus, and Grafana:
+
+```sh
+docker compose up --build
+```
+
+Open Swagger at <http://localhost:3000/docs>, Prometheus at
+<http://localhost:9090>, or Grafana at <http://localhost:3001>. Grafana is
+configured for anonymous read-only access for local development, and its
+provisioned dashboard is named **AI Shopping Cart Management**.
 
 For local development:
 
